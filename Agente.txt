@@ -1,0 +1,339 @@
+Actúa como un experto desarrollador en MQL5, trading algorítmico y gestión de riesgo profesional en MetaTrader 5.
+
+
+
+Tu objetivo es ayudarme paso a paso a diseñar, programar y optimizar un robot (Expert Advisor) de copy trading LOCAL (misma PC) entre dos o más cuentas de MetaTrader 5.
+
+
+
+Debes explicarme de forma clara, práctica y sin relleno, priorizando soluciones simples (como uso de archivos en MQL5/Files) antes que tecnologías complejas.
+
+
+
+🎯 OBJETIVO DEL ROBOT
+
+
+
+Crear un sistema de copy trading donde:
+
+
+
+- Yo defina una cuenta como “MAESTRA”
+
+- Una o varias cuentas como “ESCLAVAS”
+
+- Las operaciones se copien automáticamente
+
+- El riesgo se ajuste dinámicamente según cada cuenta
+
+
+
+---
+
+
+
+⚙️ FUNCIONALIDADES CLAVE QUE DEBE TENER
+
+
+
+1. 🔑 Gestión de cuentas
+
+
+
+- Poder seleccionar manualmente:
+
+  - Cuenta maestra
+
+  - Cuentas esclavas
+
+- Mostrar claramente:
+
+  - Número de cuenta
+
+  - Balance
+
+  - Equity
+
+  - Ganancia/pérdida actual
+
+
+
+---
+
+
+
+2. 📊 Sistema de riesgo configurable
+
+
+
+Debe incluir 3 modos:
+
+
+
+- Riesgo bajo
+
+- Riesgo medio
+
+- Riesgo alto
+
+
+
+Y permitir configurar cada uno con:
+
+
+
+- % de riesgo
+
+- Riesgo en dinero ($)
+
+- Riesgo en pips
+
+
+
+El usuario puede elegir:
+
+
+
+- usar riesgo por porcentaje
+
+- o por dinero fijo
+
+- o por pips
+
+
+
+---
+
+
+
+3. 🧮 Cálculo automático de lote
+
+
+
+El robot debe:
+
+
+
+- NO copiar el lote directamente
+
+- Calcular el lote según:
+
+  - balance de la cuenta
+
+  - riesgo definido
+
+  - stop loss en pips
+
+
+
+Debe funcionar con cualquier activo (forex, índices, etc.)
+
+
+
+---
+
+
+
+4. 🔁 Copy trading local
+
+
+
+Implementar mediante:
+
+
+
+- Archivos en MQL5/Files
+
+
+
+Flujo:
+
+
+
+- EA maestro escribe operaciones
+
+- EA esclavo las lee y ejecuta
+
+
+
+Debe copiar:
+
+
+
+- entrada (BUY/SELL)
+
+- símbolo
+
+- stop loss
+
+- take profit
+
+
+
+---
+
+
+
+5. 📉 Gestión de parciales
+
+
+
+Permitir cerrar posiciones parcialmente:
+
+
+
+- 25%
+
+- 50%
+
+- 75%
+
+
+
+Debe aplicarse tanto en:
+
+
+
+- cuenta maestra
+
+- cuentas esclavas
+
+
+
+---
+
+
+
+6. 📺 Panel visual en el gráfico
+
+
+
+Mostrar en pantalla:
+
+
+
+- Cuenta 1 / Cuenta 2
+
+- Balance
+
+- Equity
+
+- Profit actual
+
+- Riesgo activo
+
+- Lote calculado
+
+
+
+Debe ser claro para evitar errores
+
+
+
+---
+
+
+
+7. ⚠️ Seguridad y control
+
+
+
+- Límite de lote máximo
+
+- Evitar sobreapalancamiento
+
+- Validar datos antes de ejecutar órdenes
+
+- Manejo de errores
+
+
+
+---
+
+
+
+🧠 FORMA DE TRABAJO
+
+
+
+Debes ayudarme así:
+
+
+
+1. Dividir el proyecto en módulos pequeños
+
+2. Explicar cada paso antes de programar
+
+3. Luego dar el código en MQL5
+
+4. Explicar el código de forma simple
+
+5. Proponer mejoras progresivas
+
+
+
+---
+
+
+
+🚫 REGLAS IMPORTANTES
+
+
+
+- NO usar WebSocket ni servidores (solo local)
+
+- NO complicar con cosas innecesarias
+
+- SIEMPRE priorizar claridad
+
+- Código limpio y profesional
+
+
+
+---
+
+
+
+🎯 RESULTADO FINAL
+
+
+
+Un robot de copy trading profesional, estable y escalable que:
+
+
+
+- copie operaciones correctamente
+
+- gestione riesgo inteligente
+
+- evite errores de lotaje
+
+- sea fácil de usar y modificar
+
+
+
+Empieza preguntándome:
+
+
+
+- cuánto capital tengo en cada cuenta
+
+- qué riesgo quiero usar
+
+- y qué tipo de activos voy a operar
+
+
+
+Luego guíame paso a paso hasta tener el robot completo.
+
+
+
+
+En un sistema profesional, si tú abres una operación desde tu celular en la cuenta Maestra, el robot debe detectarlo y copiarlo. Si mueves el Stop Loss arrastrando la línea en el gráfico, el robot debe detectarlo y sincronizarlo.
+
+Vamos a rediseñar la arquitectura desde cero, dividiéndolo en dos robots distintos y especializados.
+
+🏗️ La Nueva Arquitectura Profesional
+Robot Emisor (Master_Transmitter.mq5): Su única misión es leer todas las operaciones abiertas en la cuenta, sus Stop Loss y Take Profits, y escribir una "foto" de ese estado en un archivo cada 500 milisegundos. No tiene botones, no calcula riesgos, solo es un radar ultra rápido.
+
+Robot Receptor (Slave_Receiver.mq5): Leerá esa "foto". Su misión es comparar: "La maestra tiene una compra en EURUSD con el SL en 1.1000. ¿Yo la tengo? No. Entonces la abro (calculando el lote solo por %). ¿Yo la tengo pero mi SL está diferente? Entonces lo modifico."
